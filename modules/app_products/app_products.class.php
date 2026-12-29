@@ -8,6 +8,7 @@
 */
 //
 //
+include_once(dirname(__FILE__) . '/app_products_text.inc.php');
 class app_products extends module {
 /**
 * app_products
@@ -21,6 +22,14 @@ function app_products() {
   $this->title="<#LANG_APP_PRODUCTS#>";
   $this->module_category="<#LANG_SECTION_APPLICATIONS#>";
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return app_products_text($key, $default);
 }
 /**
 * saveParams

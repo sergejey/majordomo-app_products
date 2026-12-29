@@ -41,9 +41,9 @@ a:hover, a:focus {
 <form action="?" method="get">
 <table border="0" align="center">
  <tr>
-  <td style="vertical-align:middle">Title/Code: </td>
+  <td style="vertical-align:middle"><#LANG_APP_PRODUCTS_TITLE_CODE#>: </td>
   <td > <input class="form-control" type="text" name="code" value="[#CODE#]" id="code_new"></td>
-  <td ><input type="submit" name="submit" class="btn btn-default" value="Continue"></td>
+  <td ><input type="submit" name="submit" class="btn btn-default" value="<#LANG_APP_PRODUCTS_CONTINUE#>"></td>
  </tr>
  <input type="hidden" name="category_id" value="<#CATEGORY_ID#>">
  <input type="hidden" name="shopping" value="<#SHOPPING#>">
@@ -58,7 +58,7 @@ a:hover, a:focus {
 <table border="0" align="center">
  <tr>
   <td valign="top">
-   <h1>Продукт</h1>
+   <h1><#LANG_APP_PRODUCTS_PRODUCT#></h1>
    <div id="op_new">
     <form action="?" method="get" name="frmEdit">
      <table width="100%" border="0">
@@ -71,7 +71,7 @@ a:hover, a:focus {
         }
        </script>
        <td valign="top"><input type="text" name="title" value="[#TITLE#]" id="title_product" onKeyUp="titleChanged(this.value);">
-       [#if PRODUCT_ID#](ID: [#PRODUCT_ID#])[#else#](new)[#endif#]
+       [#if PRODUCT_ID#](ID: [#PRODUCT_ID#])[#else#](<#LANG_APP_PRODUCTS_NEW#>)[#endif#]
        [#if CODE_TITLE!=""#]<br><a href="#" onClick="var elem=document.getElementById('title_product');elem.value='[#CODE_TITLE_HTML#]';return false;">[#CODE_TITLE#]</a>[#endif#]
        <div id="title_suggestions">[#if SUGGESTIONS#]
         [#begin SUGGESTIONS#]
@@ -81,13 +81,13 @@ a:hover, a:focus {
        </td>
       </tr>
       <tr>
-       <td valign="top">SKU/Bar-code:</td>
+       <td valign="top"><#LANG_APP_PRODUCTS_SKU#>:</td>
        <td valign="top"><input type="text" name="code" value="[#CODE#]"></td>
       </tr>
       <tr>
-       <td valign="top">Category:</td>
+       <td valign="top"><#LANG_APP_PRODUCTS_CATEGORY#>:</td>
        <td valign="top"><select name="category_id">
-        <option value="0">n/a
+        <option value="0"><#LANG_APP_PRODUCTS_NA#>
         [#begin CATEGORIES#]
         <option value="[#ID#]"[#if ID="<#CATEGORY_ID#>"#] selected[#endif#]>[#TITLE#]
         [#end CATEGORIES#]

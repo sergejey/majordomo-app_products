@@ -36,7 +36,7 @@
    SQLExec("UPDATE products SET QTY=QTY+" . $rec['List_Qty'] . " WHERE ID='".(int)$id."'");
    SQLExec("UPDATE shopping_list_items SET IN_CART=1 WHERE PRODUCT_ID='".(int)$id."'");
    echo "OK";
-   say('Добавлено в корзину '.$rec['TITLE']);
+   say(sprintf($this->t('APP_PRODUCTS_ADDED_TO_CART', 'Added to cart: %s'), $rec['TITLE']));
   }
 
   if ($op=='notincart') {
@@ -447,7 +447,7 @@
     if ($out['SHOPPING']) {
      $res[$i]['CATEGORY_TITLE']='<a href="/index.php?pd='.$_GET['pd'].'&md=app_products&inst=&category_id='.$res[$i]['CATEGORY_ID'].'">'.$res[$i]['CATEGORY_TITLE'].'</a>';
      if ($res[$i]['IN_CART']!=$incart) {
-      $res[$i]['CATEGORY_TITLE']='<br><br><hr><span style="color:red;">В корзине:</span><br/>'.$res[$i]['CATEGORY_TITLE'];
+      $res[$i]['CATEGORY_TITLE']='<br><br><hr><span style="color:red;">'.$this->t('APP_PRODUCTS_IN_CART_HEADER', 'In cart:').'</span><br/>'.$res[$i]['CATEGORY_TITLE'];
       $incart=$res[$i]['IN_CART'];
       $res[$i]['NEW_CATEGORY']=1;
      }

@@ -57,10 +57,10 @@
 <#LANG_IMAGE#>
 <br>
 [#if IMAGE!=""#]
-[#module name="thumb" src="./cms/products/<#IMAGE#>" width="300" height="300" enlarge="1" close="Close window"#]<br>
-<input type="checkbox" name="delete_image" value="1"> delete<br>
+[#module name="thumb" src="./cms/products/<#IMAGE#>" width="300" height="300" enlarge="1" close="<#LANG_APP_PRODUCTS_CLOSE_WINDOW#>"#]<br>
+<input type="checkbox" name="delete_image" value="1"> <#LANG_APP_PRODUCTS_DELETE_IMAGE#><br>
 [#endif IMAGE#]
-Upload: <input type="file" name="image">
+<#LANG_APP_PRODUCTS_UPLOAD#>: <input type="file" name="image">
 </td>
 </tr>
 <!-- EXPIRE_DATE (date) -->

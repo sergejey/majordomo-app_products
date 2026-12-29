@@ -156,6 +156,12 @@
    if ($this->tab=='history') {
     $logs=SQLSelect("SELECT product_log.*, product_codes.TITLE as CODE_TITLE, product_codes.CODE FROM product_log LEFT JOIN product_codes ON product_log.CODE_ID=product_codes.ID WHERE product_log.PRODUCT_ID='".$rec['ID']."' ORDER BY product_log.UPDATED DESC");
     if ($logs[0]['ID']) {
+     $total_logs=count($logs);
+     for($i=0;$i<$total_logs;$i++) {
+      if ($logs[$i]['ACTION']=='added') $logs[$i]['ACTION']=$this->t('APP_PRODUCTS_ACTION_ADDED', 'added');
+      elseif ($logs[$i]['ACTION']=='removed') $logs[$i]['ACTION']=$this->t('APP_PRODUCTS_ACTION_REMOVED', 'removed');
+      elseif ($logs[$i]['ACTION']=='updated') $logs[$i]['ACTION']=$this->t('APP_PRODUCTS_ACTION_UPDATED', 'updated');
+     }
      $out['LOGS']=$logs;
     }
    }

@@ -11,7 +11,7 @@
  <li [#if DATA_SOURCE!="products" && DATA_SOURCE!=""#][#else#]class="active"[#endif#]><a href="?data_source=products"><span class="glyphicon glyphicon-list-alt"></span> <#LANG_PRODUCTS#></a></li>
  <li  [#if DATA_SOURCE=="product_categories"#]class="active"[#endif#]><a href="?data_source=product_categories"><span class="glyphicon glyphicon-inbox"></span> <#LANG_CATEGORIES#></a></li>
  <li [#if DATA_SOURCE=="shopping_list_items"#]class="active"[#endif#]><a href="?data_source=shopping_list_items"><span class="glyphicon glyphicon-shopping-cart"></span> <#LANG_SHOPPING_LIST#></a></li>
- <li [#if DATA_SOURCE=="product_units"#]class="active"[#endif#]><a href="?data_source=product_units">Единицы измерения</a></li>
+ <li [#if DATA_SOURCE=="product_units"#]class="active"[#endif#]><a href="?data_source=product_units"><#LANG_APP_PRODUCTS_UNITS#></a></li>
 </ul>
 <!-- / source select -->
 [#endif SET_DATASOURCE#]

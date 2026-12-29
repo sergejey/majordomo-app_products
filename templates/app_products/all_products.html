@@ -25,7 +25,7 @@
  }
 
  function deleteProduct(id) {
-  if (confirm('Вы уверены?')) {
+  if (confirm('<#LANG_ARE_YOU_SURE#>')) {
    var url="?mode=delete_product&id="+id;
    AJAXRequest(url, 'deleteProductProcessed', id);
   }
@@ -34,10 +34,10 @@
 
  function switchInStockProcessed(id, data) {
   if (data=='1') {
-   $('#instock'+id).html('Есть');
+   $('#instock'+id).html('<#LANG_APP_PRODUCTS_IN_STOCK#>');
    $('#instock'+id).css('color','green');
   } else {
-   $('#instock'+id).html('Нет');
+   $('#instock'+id).html('<#LANG_APP_PRODUCTS_OUT_OF_STOCK#>');
    $('#instock'+id).css('color','red');
   }
   return false;
@@ -51,10 +51,10 @@
   
  function switchInCartProcessed(id, data) {
   if (data=='1') {
-   $('#incart'+id).html('В списке');
+   $('#incart'+id).html('<#LANG_APP_PRODUCTS_IN_CART#>');
    $('#incart'+id).css('color','black');
   } else {
-   $('#incart'+id).html('Купить');
+   $('#incart'+id).html('<#LANG_APP_PRODUCTS_BUY#>');
    $('#incart'+id).css('color','blue');
   }
   return false;
@@ -141,7 +141,7 @@
   <tr>
    <td><#LANG_CATEGORY#>:</td>
    <td><input type="text" name="title" value="[#TITLE#]" size="50"></td>
-   <td><input type="submit" name="submit" value="Сохранить">
+   <td><input type="submit" name="submit" value="<#LANG_APP_PRODUCTS_SAVE#>">
    <a href="#" onClick="return showHideAddCategory([#ID#]);"><#LANG_CANCEL#></a>
    </td>
   </tr>
